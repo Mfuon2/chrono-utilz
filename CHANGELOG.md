@@ -1,5 +1,13 @@
 # Changelog
 
+## 3.0.2
+
+Supply-chain hardening with no API or behavior changes.
+
+- Publish readable (unminified) JavaScript so the package contents can be audited; bundles you build are the same size because your bundler minifies them.
+- Build releases without running dependency install scripts, verify registry signatures of every dependency, and pin GitHub Actions to commit SHAs.
+- Pin all development dependencies to exact versions and add a security policy.
+
 ## 3.0.1
 
 Smaller bundles with no API or behavior changes.
