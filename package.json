@@ -64,6 +64,16 @@
   },
   "homepage": "https://chronoutilz.netlify.app/",
   "author": "Leonard Mfuon <mfuoon@gmail.com>",
+  "contributors": [
+    {
+      "name": "Mike CK",
+      "url": "https://github.com/CkCreative"
+    },
+    {
+      "name": "cornelius mutuku",
+      "url": "https://github.com/gradan-hash"
+    }
+  ],
   "license": "MIT",
   "devDependencies": {
     "@playwright/test": "1.65.1",
