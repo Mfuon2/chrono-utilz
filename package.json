@@ -4,7 +4,7 @@
     "registry": "https://registry.npmjs.org/"
   },
   "sideEffects": false,
-  "version": "3.0.2",
+  "version": "3.0.3",
   "description": "Precise, tree-shakeable date utilities for JavaScript and TypeScript, from everyday calculations to business scheduling.",
   "main": "dist/index.js",
   "module": "dist/index.mjs",

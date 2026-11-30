@@ -1,5 +1,14 @@
 # Changelog
 
+## 3.0.3
+
+No API or behavior changes.
+
+- `ChronoUtilzError` detects V8's `captureStackTrace` without relying on Node type definitions; stack traces are unchanged.
+- Built with TypeScript 6.0.3 and tsup 9 (esbuild 0.28); type declarations are identical to 3.0.2.
+- CI installs dependencies with Bun, runs browser and mutation tests in parallel, and uses the latest GitHub Actions (pinned to commit SHAs).
+- Issue templates for bug reports and feature requests.
+
 ## 3.0.2
 
 Supply-chain hardening with no API or behavior changes.
