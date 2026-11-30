@@ -6,9 +6,10 @@ export class ChronoUtilzError extends Error {
     super(`ChronoUtilz Error: ${message}`);
     this.name = 'ChronoUtilzError';
 
-    // Support proper stack traces in modern environments
-    if (Error.captureStackTrace) {
-      Error.captureStackTrace(this, ChronoUtilzError);
+    // V8 (Node, Chrome) can omit this constructor from the stack trace; other engines lack the hook.
+    const engine = Error as { captureStackTrace?: (target: object, constructor: unknown) => void };
+    if (engine.captureStackTrace) {
+      engine.captureStackTrace(this, ChronoUtilzError);
     }
   }
 }

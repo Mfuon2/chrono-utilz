@@ -7,7 +7,12 @@
     "strict": true,
     "skipLibCheck": true,
     "outDir": "dist",
-    "declaration": true
+    "declaration": true,
+    "types": [
+      "node",
+      "mocha"
+    ],
+    "rootDir": "src"
   },
   "include": [
     "src"
