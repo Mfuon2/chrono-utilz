@@ -27,12 +27,17 @@ jobs:
       matrix:
         node: [22, 24]
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: ${{ matrix.node }}
-          cache: npm
-      - run: npm ci
+          # Tag builds produce the published tarball, so they never restore a shared cache.
+          cache: ${{ !startsWith(github.ref, 'refs/tags/') && 'npm' || '' }}
+      # Dependency install scripts never run where the release tarball is built.
+      - run: npm ci --ignore-scripts
+      - run: npm audit signatures
       - run: npm run check
       - if: matrix.node == 24
         run: npx playwright install --with-deps chromium firefox webkit
@@ -45,13 +50,13 @@ jobs:
       - if: matrix.node == 24
         run: mkdir -p release && npm pack --ignore-scripts --pack-destination release
       - if: matrix.node == 24
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: npm-package
           path: release/*.tgz
           if-no-files-found: error
       - if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: reports-node-${{ matrix.node }}
           path: |
@@ -71,10 +76,10 @@ jobs:
       RELEASE_TAG: ${{ inputs.tag || github.ref_name }}
       VERIFIED_RUN_ID: ${{ inputs.verified_run_id || github.run_id }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           ref: refs/tags/${{ inputs.tag || github.ref_name }}
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: 24
           registry-url: https://registry.npmjs.org
@@ -96,7 +101,7 @@ jobs:
           const jobs=api(`actions/runs/${VERIFIED_RUN_ID}/jobs?per_page=100`).jobs;
           for(const name of ['verify (22)','verify (24)']) assert(jobs.some(job=>job.name===name&&job.conclusion==='success'),`${name} must pass`);
           NODE
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
         with:
           name: npm-package
           path: release
