@@ -9,7 +9,7 @@ build({
   entry,
   format: ['cjs', 'esm'],
   splitting: true,
-  minify: true,
+  minify: false,
   clean: true,
   target: 'es2020',
   outDir: 'dist',

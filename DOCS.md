@@ -1,6 +1,6 @@
 # ChronoUtilz API reference
 
-Generated from the public TypeScript exports for version 3.0.1. Run `npm run docs` to regenerate.
+Generated from the public TypeScript exports for version 3.0.2. Run `npm run docs` to regenerate.
 
 136 callable exports. [Hosted documentation](https://chronoutilz.netlify.app/documentation) · [API reference](https://chronoutilz.netlify.app/api-docs) · [Playground](https://chronoutilz.netlify.app/playground)
 
