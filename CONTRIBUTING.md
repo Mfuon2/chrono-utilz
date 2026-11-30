@@ -1,11 +1,13 @@
 # Contributing
 
-Use Node.js 22 or newer.
+Use Node.js 22 or newer and [Bun](https://bun.sh) 1.3 to install dependencies.
 
 ```bash
-npm ci
-npm run check
+bun install --frozen-lockfile --ignore-scripts
+bun run check
 ```
+
+`bun.lock` is the only lockfile; scripts run on Node.
 
 Functions live in individual TypeScript modules under `src`. Add public exports to `src/index.ts`, `scripts/entries.json` and the package export map. Every callable export must have a result-based test in `tests/contracts.test.ts`; the inventory assertion prevents untested public additions. Add invalid-input, boundary and mutation checks appropriate to the behavior. Run `npm run test:zones` for host-timezone regressions.
 

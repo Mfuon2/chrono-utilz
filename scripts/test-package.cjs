@@ -13,6 +13,13 @@ try {
   );
   for (const file of packed.files)
     assert(!/^(src|tests|scripts|report|node_modules)\//.test(file.path), file.path);
+  // Publish readable code: supply-chain scanners flag minified files because they can hide
+  // malicious changes, and consumers' bundlers minify the output anyway.
+  for (const file of packed.files) {
+    if (!/^dist\/.*\.m?js$/.test(file.path)) continue;
+    const text = fs.readFileSync(path.join(root, file.path), 'utf8');
+    assert(text.length < 1000 || /\n {2}\S/.test(text), `${file.path} looks minified`);
+  }
   fs.writeFileSync(path.join(temp, 'package.json'), '{"private":true}');
   execFileSync(
     'npm',

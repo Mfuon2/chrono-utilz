@@ -15,8 +15,8 @@
     "src/convertTimezone.ts",
     "src/isLeapYear.ts"
   ],
-  "coverageAnalysis": "off",
-  "concurrency": 2,
+  "coverageAnalysis": "perTest",
+  "concurrency": 4,
   "timeoutMS": 3000,
   "reporters": [
     "clear-text",
