@@ -32,5 +32,8 @@
       "brotli": 17855,
       "budget": 21000
     }
+  },
+  "summary": {
+    "completeGzip": "20.5 kB"
   }
 }

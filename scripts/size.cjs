@@ -49,6 +49,8 @@ const scenarios = {
       throw Error(`${name} imports an unused catalog`);
     if (gzip > budget) throw Error(`${name}: ${gzip} gzip bytes exceeds ${budget}`);
   }
+  // Preformatted for the README badge; 1 kB = 1,024 bytes, as bundlephobia reports sizes.
+  report.summary = { completeGzip: `${(report.metrics.complete.gzip / 1024).toFixed(1)} kB` };
   fs.writeFileSync('docs/bundle-sizes.json', JSON.stringify(report, null, 2) + '\n');
   console.table(report.metrics);
 })().catch((error) => {

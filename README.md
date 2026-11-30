@@ -1,6 +1,6 @@
 # ChronoUtilz
 
-[![npm version](https://img.shields.io/npm/v/@mfuon2/chrono-utilz.svg)](https://www.npmjs.com/package/@mfuon2/chrono-utilz) [![Bundle size](https://img.shields.io/bundlephobia/minzip/@mfuon2/chrono-utilz.svg)](https://bundlephobia.com/package/@mfuon2/chrono-utilz) [![License](https://img.shields.io/npm/l/@mfuon2/chrono-utilz.svg)](LICENSE.md) [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/Mfuon2/chrono-utilz/badge)](https://scorecard.dev/viewer/?uri=github.com/Mfuon2/chrono-utilz) [![Socket](https://badge.socket.dev/npm/package/@mfuon2/chrono-utilz)](https://socket.dev/npm/package/@mfuon2/chrono-utilz)
+[![npm version](https://img.shields.io/npm/v/@mfuon2/chrono-utilz.svg)](https://www.npmjs.com/package/@mfuon2/chrono-utilz) [![Bundle size](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2FMfuon2%2Fchrono-utilz%2Fmain%2Fdocs%2Fbundle-sizes.json&query=%24.summary.completeGzip&label=bundle%20size&suffix=%20gzip)](https://bundlephobia.com/package/@mfuon2/chrono-utilz) [![License](https://img.shields.io/npm/l/@mfuon2/chrono-utilz.svg)](LICENSE.md) [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/Mfuon2/chrono-utilz/badge)](https://scorecard.dev/viewer/?uri=github.com/Mfuon2/chrono-utilz) [![Socket](https://badge.socket.dev/npm/package/@mfuon2/chrono-utilz)](https://socket.dev/npm/package/@mfuon2/chrono-utilz)
 
 Precise date utilities for JavaScript and TypeScript, from everyday calculations to business scheduling.
 
