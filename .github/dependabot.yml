@@ -11,6 +11,16 @@ updates:
     groups:
       development:
         dependency-type: development
+    ignore:
+      # TypeScript 7 (native compiler) drops the JS API that typescript-eslint, Stryker and ts-node use.
+      - dependency-name: typescript
+        versions: ['>=7']
+      # Type definitions track the oldest supported runtime (package.json engines: Node 22).
+      - dependency-name: '@types/node'
+        update-types: ['version-update:semver-major']
+      # Stryker's mocha runner 10.x cannot load Mocha 12 (it requires mocha/lib/cli/run-helpers).
+      - dependency-name: mocha
+        versions: ['>=12']
     open-pull-requests-limit: 5
   - package-ecosystem: github-actions
     directory: /
